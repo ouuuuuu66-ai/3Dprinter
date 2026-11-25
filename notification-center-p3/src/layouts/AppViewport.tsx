@@ -1,0 +1,5 @@
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { Signal, Wifi, BatteryFull } from 'lucide-react';
+import { Toast } from '../components/common';
+import { InstantBanner } from '../components/banners/InstantBanner';
+export function AppViewport({children}:{children:ReactNode}){const ref=useRef<HTMLDivElement>(null),[scale,setScale]=useState(.4);useLayoutEffect(()=>{const el=ref.current!;const observer=new ResizeObserver(([e])=>setScale(Math.min((e.contentRect.height-20)/1672,(e.contentRect.width-20)/941)));observer.observe(el);return ()=>observer.disconnect();},[]);return <div className="viewport-fit" ref={ref}><div className="phone-frame" style={{width:941*scale,height:1672*scale}}><div className="app-viewport" style={{transform:`scale(${scale})`}}><div className="status-bar"><span>9:41</span><div><Signal/><Wifi/><BatteryFull/></div></div><div className="app-content">{children}</div><InstantBanner/><Toast/><div className="home-indicator"/></div></div></div>;}

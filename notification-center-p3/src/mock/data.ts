@@ -1,0 +1,8 @@
+import type { Account, Approval, FamilyCredits, MessageType, Role } from '../types';
+import { makeMessage, DAY } from '../config/rules';
+export const accounts:Account[]=[{accountId:'basic',nickname:'创作体验官',role:'basic',familyId:'',permissions:[],loginStatus:true,identityStatus:'unverified'},{accountId:'child',nickname:'小宇',role:'child',familyId:'family-001',permissions:[],loginStatus:true,identityStatus:'unverified'},{accountId:'parent',nickname:'小宇家长',role:'parent',familyId:'family-001',permissions:['approve'],loginStatus:true,identityStatus:'verified'}];
+export const roleLabels:Record<Role,string>={basic:'基础账户',child:'儿童受限账号',parent:'家长账号'};
+export function seed(now:number){const types:MessageType[]=['model_ok','image_ok','refund_ok','image_fail','recharge','model_fail','refund_fail'];return {
+ notifications:accounts.flatMap(a=>Array.from({length:25},(_,i)=>{const type=types[i%types.length]==='recharge'&&a.role!=='parent'?'model_ok':types[i%types.length];return {...makeMessage(type,a.role,now-(i<3?i*3600000:(i-2)*DAY+3600000),`${a.role}-seed-${i}`),readStatus:i>=3};})),
+ approvals:[{approvalId:'approval-1',recipientAccountId:'parent',childAccountId:'child',familyId:'family-001',childName:'小宇',createdAt:now-7200000,status:'pending',validityStatus:true},{approvalId:'approval-2',recipientAccountId:'parent',childAccountId:'child',familyId:'family-001',childName:'小宇',createdAt:now-2*DAY,status:'processed',processedAt:now-DAY,validityStatus:true}] as Approval[],
+ credits:{familyId:'family-001',availableBalance:200,childAccountId:'child',quotaType:'custom',monthlyQuota:100,usedQuota:80,remainingQuota:20} as FamilyCredits};}

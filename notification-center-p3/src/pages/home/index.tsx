@@ -1,0 +1,15 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ChevronRight, Download, Filter, Heart, Home as HomeIcon, Lightbulb, Printer, User } from 'lucide-react';
+import { usePrototype } from '../../stores/usePrototype';
+const works=[['duck','萌趣小黄鸭','小小创客','1.2万',3205,'动物'],['astronaut','太空小宇航员','星星爸','8,632',2860,'玩具'],['dino','霸王龙模型','恐龙小达人','4,521',1819,'动物'],['castle','梦幻城堡','糖果乐乐','3,906',2341,'节日'],['plane','蓝色小飞机','小小创客','2,168',1502,'玩具'],['cat','招财小猫','星星爸','3,256',2206,'动物']] as const;
+export default function Home(){
+ const s=usePrototype(),nav=useNavigate(),[category,setCategory]=useState('全部'),favorites=s.favoriteWorks,[onlyFavorites,setOnlyFavorites]=useState(false);
+ return <div className="app-page reference-home"><div className="app-scroll home-scroll">
+  <button className="home-hero" onClick={()=>nav('/creation')}><img src="/assets/illustrations/home/hero.jpg" alt="小创客和梦幻城堡"/><strong>3D打印<br/><em>让想象力发光</em></strong><small>创造属于孩子的奇妙世界</small><span>立即参与 <ChevronRight/></span><i>● ● ●</i></button>
+  <div className="home-promos"><button onClick={()=>s.tell('教程指南待接入')}><img src="/assets/illustrations/home/bulb.jpg" alt=""/><strong>教程指南</strong><small>轻松上手3D打印教程</small><span>❯</span></button><button onClick={()=>s.tell('社区页面待接入')}><img src="/assets/illustrations/home/community.jpg" alt=""/><strong>社区</strong><small>浏览精选作品与活动专区</small><span>❯</span></button></div>
+  <div className="home-categories">{['全部','热门','玩具','节日','动物'].map(c=><button key={c} className={category===c?'active':''} onClick={()=>setCategory(c)}>{c}</button>)}<button aria-label="只看收藏" aria-pressed={onlyFavorites} onClick={()=>setOnlyFavorites(!onlyFavorites)}><Filter/>{onlyFavorites?'♥':'▾'}</button></div>
+  <div className="home-gallery">{works.filter(w=>(category==='全部'||category==='热门'||w[5]===category)&&(!onlyFavorites||favorites.includes(w[0]))).map(([key,name,author,downloads,likes])=><article key={key}><button className="home-work-preview" onClick={()=>nav('/creation/chat')}><img src={'/assets/illustrations/home/'+key+'.jpg'} alt={name}/></button><button className={'home-favorite '+(favorites.includes(key)?'active':'')} aria-label={'收藏'+name} aria-pressed={favorites.includes(key)} onClick={()=>usePrototype.setState({favoriteWorks:favorites.includes(key)?favorites.filter(k=>k!==key):[...favorites,key]})}><Heart/></button><h3>{name}</h3><div><img src="/assets/illustrations/child-yu.png" alt=""/><span>{author}</span><Download/>{downloads}<Heart className="liked"/>{likes}</div></article>)}</div>
+  {onlyFavorites&&!favorites.length&&<p className="home-empty">还没有收藏作品</p>}
+ </div><nav className="app-bottom-nav">{[[HomeIcon,'模型库'],[Printer,'工作台'],[Lightbulb,'创作'],[User,'我的']].map(([Icon,label])=>{const I=Icon as typeof HomeIcon;return <button key={String(label)} className={label==='模型库'?'active':''} onClick={()=>label==='我的'?nav('/mine'):label==='创作'?nav('/creation/space'):label==='工作台'&&s.tell('工作台页面待接入')}><I/>{String(label)}</button>;})}</nav></div>;
+}

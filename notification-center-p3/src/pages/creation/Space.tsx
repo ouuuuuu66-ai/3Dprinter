@@ -1,0 +1,9 @@
+import { useNavigate } from 'react-router-dom';
+import { Box, ChevronRight, Home, Palette, User } from 'lucide-react';
+import { usePrototype } from '../../stores/usePrototype';
+
+export default function CreationSpace(){const nav=useNavigate(),s=usePrototype();return <div className="app-page reference-space"><header><h1>创作空间</h1></header><div className="app-scroll space-scroll">
+ <div className="space-entry-grid"><button className="space-import" onClick={()=>s.tell('导入3D模型流程待接入')}><h2>导入模型</h2><p>导入已有3D文件，<br/>快速开始打印</p><img src="/assets/illustrations/space/import.png" alt="3D文件导入盒"/></button><button className="space-free" onClick={()=>nav('/creation')}><h2>自由创作</h2><p>从想法开始，<br/>轻松做出小作品</p><img src="/assets/illustrations/space/free.png" alt="铅笔与立体图形"/></button></div>
+ <section className="space-section space-ai"><header><h2>✦ AI魔法</h2><button onClick={()=>s.tell('更多AI魔法待接入')}>更多 AI 魔法 <ChevronRight/></button></header><button className="space-feature space-stamp" onClick={()=>nav('/creation')}><img src="/assets/illustrations/space/stamp.png" alt="星星印章"/><h2>印章工坊</h2><p>把灵感变成小印章</p><span>去创作 <ChevronRight/></span></button></section>
+ <section className="space-section space-theme"><header><h2>🪐 主题世界</h2><button onClick={()=>s.tell('更多主题待接入')}>更多主题 <ChevronRight/></button></header><button className="space-feature space-dinosaur" onClick={()=>nav('/creation')}><img src="/assets/illustrations/space/dinosaur.png" alt="恐龙主题世界"/><h2>恐龙世界</h2><p>进入主题，快速开始创作</p><span>去探索 <ChevronRight/></span></button></section>
+ </div><nav className="app-bottom-nav">{[[Home,'模型库','/home'],[Box,'工作台',''],[Palette,'创作','/creation/space'],[User,'我的','/mine']].map(([Icon,label,path])=>{const I=Icon as typeof Home;return <button key={String(label)} className={label==='创作'?'active':''} onClick={()=>path?nav(String(path)):s.tell('工作台页面待接入')}><I/>{String(label)}</button>;})}</nav></div>;}
