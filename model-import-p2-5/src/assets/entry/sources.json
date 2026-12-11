@@ -1,0 +1,74 @@
+[
+  {
+    "y": 200,
+    "file": "image 28.png",
+    "w": 196,
+    "x": 270,
+    "name": "import-model",
+    "h": 178
+  },
+  {
+    "y": 209,
+    "file": "image 28.png",
+    "w": 183,
+    "x": 747,
+    "name": "free-create",
+    "h": 168
+  },
+  {
+    "y": 86,
+    "file": "image 28.png",
+    "w": 59,
+    "x": 764,
+    "name": "coins",
+    "h": 53
+  },
+  {
+    "y": 479,
+    "file": "image 28.png",
+    "w": 912,
+    "x": 36,
+    "name": "stamp-workshop",
+    "h": 322
+  },
+  {
+    "y": 1008,
+    "file": "image 28.png",
+    "w": 908,
+    "x": 38,
+    "name": "dinosaur-world",
+    "h": 304
+  },
+  {
+    "y": 334,
+    "file": "image 15.png",
+    "w": 232,
+    "x": 54,
+    "name": "auto-scan",
+    "h": 205
+  },
+  {
+    "y": 621,
+    "file": "image 15.png",
+    "w": 224,
+    "x": 54,
+    "name": "local-files",
+    "h": 190
+  },
+  {
+    "y": 561,
+    "file": "image 18.png",
+    "w": 106,
+    "x": 108,
+    "name": "printer",
+    "h": 122
+  },
+  {
+    "y": 305,
+    "file": "image 13.png",
+    "w": 512,
+    "x": 25,
+    "name": "printer-camera",
+    "h": 154
+  }
+]
