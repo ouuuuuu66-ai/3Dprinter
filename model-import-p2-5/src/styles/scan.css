@@ -451,6 +451,13 @@
 .permission-explanation-overlay .modal-body > p + p {
   margin-top: 20px;
 }
+.permission-explanation-overlay .permission-file-link {
+  color: #8628ed;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
 .permission-explanation-overlay .modal-footer {
   margin-top: 50px;
   gap: 26px;

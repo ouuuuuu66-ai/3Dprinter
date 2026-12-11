@@ -281,11 +281,15 @@ export default function App() {
                   }
                 >
                   {s.modal.explanation
-                    ? "自动扫描及本地文件需要文件访问权限，用于查找设备中的模型文件。"
+                    ? "用“自动扫描”和“本地文件”需要开启文件访问权限，用于查找和读取设备中的模型文件。"
                     : "ugee Marker 需要访问已授权文件夹，以浏览模型文件。"}
                 </p>
                 {s.modal.explanation && (
-                  <p>未开启时，两个入口都需要先授权，才能继续选择模型。</p>
+                  <p>
+                    未授权时，这两个功能暂不可用，你仍可通过系统文件管理程序
+                    <span className="permission-file-link">选择模型文件</span>
+                    并导入。
+                  </p>
                 )}
                 {!s.modal.explanation && (
                   <button
