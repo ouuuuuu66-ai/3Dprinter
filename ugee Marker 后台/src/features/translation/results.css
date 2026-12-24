@@ -1,0 +1,85 @@
+.batch-bar.translation-result-bar {
+  background: #e4f1ff;
+  border-color: #b4d1f0;
+  border-radius: 6px;
+  padding: 12px 20px;
+  gap: 16px;
+  min-height: 60px;
+}
+.translation-result-bar .batch-main {
+  font-size: 16px;
+  font-weight: 650;
+  margin: 0;
+  white-space: nowrap;
+}
+.translation-result-bar .batch-main strong {
+  font-weight: 650;
+  margin-left: 0;
+}
+.translation-result-stats {
+  gap: 12px !important;
+  flex-wrap: wrap;
+}
+.result-divider {
+  display: block;
+  height: 25px;
+  border-left: 1px solid #afcce9;
+  margin: 0 8px;
+}
+.result-stat {
+  color: #182434;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+}
+.result-stat .anticon {
+  font-size: 21px;
+  margin-right: 7px;
+  vertical-align: middle;
+}
+.has-success .anticon {
+  color: #13a02f;
+}
+.has-failure .anticon {
+  color: #f04459;
+}
+.is-zero .anticon {
+  color: #92989e;
+}
+.translation-result-bar .muted {
+  color: #182434;
+  font-size: 14px;
+  font-weight: 600;
+}
+.translation-failures-modal .ant-modal-content {
+  padding: 22px 26px;
+  border-radius: 8px;
+}
+.translation-failures-modal .ant-modal-title {
+  font-size: 21px;
+  color: #101820;
+}
+.translation-failures-modal .ant-modal-header {
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5e7ec;
+  margin-bottom: 22px;
+}
+.translation-failures-modal .ant-table-thead > tr > th {
+  background: #f0f1f5;
+  font-size: 15px;
+  font-weight: 600;
+}
+.translation-failures-modal .ant-table-tbody > tr > td {
+  font-size: 14px;
+  padding: 12px 16px;
+}
+.translation-failures-modal .ant-modal-footer {
+  border-top: 1px solid #e5e7ec;
+  padding-top: 20px;
+  margin-top: 22px;
+}
+.translation-failures-modal .ant-modal-footer .ant-btn {
+  height: 40px;
+  min-width: 96px;
+  font-size: 15px;
+}

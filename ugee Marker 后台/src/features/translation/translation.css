@@ -1,0 +1,209 @@
+/* Scoped to the supplied batch-translation references; global styles stay intact. */
+.bulk-bar.bulk-bar--translation {
+  gap: 20px;
+  padding: 16px 20px;
+  background: #eaf5ff;
+  border-color: #b9d9fa;
+  border-radius: 7px;
+}
+.translation-selected-count {
+  flex-shrink: 0;
+  color: #1d2533;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.translation-bulk-actions {
+  justify-content: flex-end;
+}
+.translation-bulk-actions .ant-btn {
+  height: 36px;
+  padding-inline: 15px;
+  background: #fff;
+}
+.translation-bulk-actions .ant-btn-primary {
+  font-weight: 600;
+}
+.model-translation-summary.translation-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  color: #4d5158;
+  font-size: 13px;
+  line-height: 22px;
+}
+.model-translation-summary.translation-summary > span:first-child {
+  gap: 7px;
+}
+.model-translation-summary .status-icon {
+  font-size: 17px;
+}
+.model-translation-summary .summary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0;
+  min-width: 49px;
+  color: #4d5158;
+  font-size: 13px;
+  line-height: 22px;
+}
+.model-translation-summary .summary-button .anticon {
+  font-size: 11px;
+  color: #858b95;
+  margin: 0;
+  transition: transform 160ms;
+}
+.model-translation-popover .ant-popover-inner {
+  padding: 4px 10px;
+  border: 1px solid #e8e9ed;
+  border-radius: 7px;
+  box-shadow: 0 4px 12px #1d263521;
+}
+.model-translation-language-list {
+  min-width: 142px;
+  color: #353b45;
+  font-size: 13px;
+}
+.model-translation-language-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 32px;
+  padding: 4px 2px;
+}
+.model-translation-language-list > div + div {
+  border-top: 1px solid #f3f4f6;
+}
+.model-translation-language-list .status-icon {
+  font-size: 17px;
+}
+.model-translation-language-list .empty-circle,
+.model-translation-summary .empty-circle {
+  width: 16px;
+  height: 16px;
+  border-color: #91979e;
+}
+.translation-target-modal .ant-modal-content,
+.translation-overwrite-modal .ant-modal-content {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.translation-target-modal .ant-modal-header,
+.translation-overwrite-modal .ant-modal-header {
+  margin: 0;
+  padding: 20px 28px;
+  border-bottom: 1px solid #eceef2;
+}
+.translation-target-modal .ant-modal-title,
+.translation-overwrite-modal .ant-modal-title {
+  color: #171a20;
+  font-size: 20px;
+  line-height: 28px;
+}
+.translation-target-modal .ant-modal-close,
+.translation-overwrite-modal .ant-modal-close {
+  top: 18px;
+  right: 22px;
+  font-size: 17px;
+  color: #969ba2;
+}
+.translation-target-modal .ant-modal-body {
+  padding: 14px 28px 22px;
+}
+.translation-target-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 12px;
+  color: #7b8089;
+  font-size: 14px;
+}
+.translation-target-heading .ant-btn {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+.translation-target-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-height: min(420px, 45vh);
+  overflow-y: auto;
+}
+.translation-target-list .ant-checkbox-wrapper {
+  min-height: 36px;
+  margin: 0;
+  padding: 6px 0;
+  color: #161a21;
+  font-size: 16px;
+  line-height: 24px;
+}
+.translation-target-list .ant-checkbox-inner {
+  width: 19px;
+  height: 19px;
+  border-radius: 4px;
+}
+.translation-target-list .ant-checkbox + span {
+  padding-inline-start: 11px;
+}
+.translation-locale {
+  margin-left: 2px;
+}
+.translation-target-modal .ant-modal-footer,
+.translation-overwrite-modal .ant-modal-footer {
+  margin: 0;
+  padding: 15px 24px;
+  border-top: 1px solid #eceef2;
+}
+.translation-target-modal .ant-modal-footer .ant-btn,
+.translation-overwrite-modal .ant-modal-footer .ant-btn {
+  min-width: 90px;
+  height: 40px;
+  font-size: 15px;
+}
+.translation-target-modal .ant-modal-footer .ant-btn-primary,
+.translation-overwrite-modal .ant-modal-footer .ant-btn-primary {
+  min-width: 116px;
+  margin-left: 14px;
+  font-weight: 600;
+}
+.translation-overwrite-modal .ant-modal-body {
+  padding: 36px 32px;
+}
+.translation-overwrite-message {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.translation-overwrite-message > .anticon {
+  flex-shrink: 0;
+  color: #ff941c;
+  font-size: 35px;
+}
+.translation-overwrite-message p {
+  margin: 0;
+  color: #1c2028;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.translation-feedback.ant-message-notice .ant-message-notice-content {
+  border: 1px solid #ffd397;
+  border-radius: 8px;
+  background: #fff5e5;
+  padding: 13px 19px;
+  color: #8c4b16;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px #45341c1a;
+}
+.translation-feedback .ant-message-warning > .anticon {
+  color: #ff941c;
+  font-size: 20px;
+  margin-right: 12px;
+}
